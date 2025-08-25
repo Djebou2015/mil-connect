@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MIL Connect — Maquette interactive</title>
+        <link rel="stylesheet" href="styles.css">
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet" />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+            rel="stylesheet" />
+
+    </head>
+    <body>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+            <div class="container py-2">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <span class="logo"><i
+                            class="bi bi-chat-square-quote"></i></span>
+                    <strong>MIL Connect</strong>
+                </a>
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle"
+                            data-bs-toggle="dropdown" id="langSwitcher">
+                            <i class="bi bi-translate me-1"></i><span
+                                data-i18n="lang_name">Français</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item lang-pill"
+                                    data-lang="fr" href="#">Français</a></li>
+                            <li><a class="dropdown-item lang-pill"
+                                    data-lang="en" href="#">English</a></li>
+                            <li><a class="dropdown-item lang-pill"
+                                    data-lang="bm" href="#">Bamanankan
+                                    (Bambara)</a></li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline-secondary"
+                        data-bs-toggle="modal" data-bs-target="#loginModal"
+                        data-i18n="login">Connexion</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero container text-center py-5">
+            <h1 class="display-5" data-i18n="hero_title">Développe ton esprit
+                critique, deviens citoyen numérique responsable</h1>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <a class="btn btn-cta btn-lg" href="#modules"
+                    data-i18n="cta_start">Commencer la formation</a>
+                <a class="btn btn-soft btn-lg" href="#community"
+                    data-i18n="cta_explore">Explorer la communauté</a>
+                <button class="btn btn-outline-secondary btn-lg"
+                    data-bs-toggle="modal" data-bs-target="#labModal"
+                    data-i18n="cta_lab">FactCheck Lab</button>
+            </div>
+        </section>
+
+        <!-- Main -->
+        <main class="container pb-5">
+            <div class="row g-4">
+                <!-- Timeline / Modules -->
+                <div class="col-lg-4">
+                    <div class="card" id="modules">
+                        <div class="card-body">
+                            <div
+                                class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title mb-0"
+                                    data-i18n="module_title">Éthique de
+                                    l’intelligence artificielle</h5>
+                                <span class="chip"><i
+                                        class="bi bi-trophy"></i><span
+                                        id="progressLabel">0%</span></span>
+                            </div>
+                            <div class="timeline mt-3" id="timeline">
+                                <!-- Steps rendered by JS -->
+                            </div>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary"
+                                    id="resetProgress"
+                                    data-i18n="reset">Réinitialiser la
+                                    progression</button>
+                                <button class="btn btn-sm btn-outline-success"
+                                    id="markDone" data-i18n="markdone">Marquer
+                                    l’étape comme faite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz -->
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-8">
+                                    <h5 class="mb-1"
+                                        data-i18n="quiz_title">Quiz</h5>
+                                    <p class="mb-2" id="quizQuestion"
+                                        data-i18n="quiz_q">Quelle est l’éthique
+                                        de l’intelligence
+                                        artificielle&nbsp;?</p>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <span class="badge bg-success"
+                                        id="quizScore">0/1</span>
+                                </div>
+                            </div>
+                            <div class="vstack gap-2" id="quizOptions">
+                                <!-- Options rendered by JS -->
+                            </div>
+                            <div id="quizFeedback" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chatbot -->
+                <div class="col-lg-3">
+                    <div class="card" aria-live="polite">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="bi bi-robot fs-4 text-primary"></i>
+                                <h6 class="mb-0">Coach MIL</h6>
+                            </div>
+                            <div class="chatbox" id="chatbox" role="log"
+                                aria-label="Conversations du coach"></div>
+                            <form class="d-flex gap-2 mt-2" id="chatForm">
+                                <input class="form-control" id="chatInput"
+                                    autocomplete="off"
+                                    placeholder="Écrire un message…" />
+                                <button class="btn btn-primary" type="submit"
+                                    aria-label="Envoyer"><i
+                                        class="bi bi-send"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Community anchor (placeholder) -->
+        <section id="community" class="container pb-5">
+            <div class="row">
+                <div class="col-12">
+                    <div class="p-4 rounded-4 border text-center">
+                        <p class="mb-1"><strong
+                                data-i18n="community_title">Parole aux
+                                jeunes</strong></p>
+                        <p class="text-muted mb-0" data-i18n="community_desc">Un
+                            espace sécurisé pour débattre, collaborer et
+                            partager vos créations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-top py-4 mt-auto">
+            <div
+                class="container d-flex flex-wrap gap-2 justify-content-between align-items-center footer-muted">
+                <small>© <span id="year"></span> MIL Connect</small>
+                <div class="d-flex align-items-center gap-3">
+                    <span><i class="bi bi-shield-check me-1"></i><span
+                            data-i18n="footer_privacy">Respect de la vie
+                            privée</span></span>
+                    <span><i class="bi bi-translate me-1"></i><span
+                            data-i18n="footer_multi">Multilingue</span></span>
+                    <span><i class="bi bi-cloud-download me-1"></i><span
+                            data-i18n="footer_offline">Accès partiel hors
+                            ligne</span></span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Login Modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" data-i18n="login">Connexion</h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="vstack gap-3" id="loginForm">
+                            <div>
+                                <label class="form-label" for="email"
+                                    data-i18n="email">Adresse e‑mail</label>
+                                <input class="form-control" id="email"
+                                    type="email" required />
+                            </div>
+                            <div>
+                                <label class="form-label" for="pwd"
+                                    data-i18n="password">Mot de passe</label>
+                                <input class="form-control" id="pwd"
+                                    type="password" required />
+                            </div>
+                            <button class="btn btn-primary" type="submit"
+                                data-i18n="signin">Se connecter</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FactCheck Lab Modal -->
+        <div class="modal fade" id="labModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" data-i18n="lab_title">FactCheck
+                            Lab — Mini‑jeu</h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-2 fw-semibold" data-i18n="lab_instr">Titre
+                            vu sur un réseau social&nbsp;: «&nbsp;Boire du jus
+                            de citron guérit le diabète&nbsp;» — Fiable ou
+                            trompeur&nbsp;?</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-success"
+                                id="btnReliable"
+                                data-i18n="reliable">Fiable</button>
+                            <button class="btn btn-outline-danger"
+                                id="btnMisleading"
+                                data-i18n="misleading">Trompeur</button>
+                        </div>
+                        <div id="labFeedback" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="scripts.js"></script>
+    </body>
+</html>

@@ -1,0 +1,118 @@
+:root {
+  --brand: #0ea5a3; /* vert/teal doux */
+  --ink: #0f172a; /* bleu nuit */
+  --muted: #64748b; /* ardoise */
+  --soft: #f8fafc; /* fond très clair */
+}
+body {
+  background: #fff;
+  color: var(--ink);
+}
+.navbar-brand span.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #e6fffb;
+  color: var(--brand);
+  margin-right: 0.5rem;
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.btn-cta {
+  background: #22c55e;
+  border: none;
+}
+.btn-cta:hover {
+  background: #16a34a;
+}
+.btn-soft {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+.card {
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 20px rgba(2, 8, 23, 0.04);
+}
+.timeline {
+  border-left: 3px solid #e2e8f0;
+  padding-left: 1rem;
+}
+.timeline .step {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+.timeline .step::before {
+  content: "";
+  position: absolute;
+  left: -1.2rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 3px #e2e8f0;
+}
+.timeline .step.active::before {
+  background: #22c55e;
+}
+.timeline .step.done::before {
+  background: var(--brand);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  font-size: 0.85rem;
+}
+.chatbox {
+  height: 360px;
+  overflow: auto;
+  background: #fff;
+}
+.chat-msg {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+  max-width: 85%;
+}
+.chat-msg.user {
+  background: #e6f7ff;
+  margin-left: auto;
+}
+.chat-msg.bot {
+  background: #f1f5f9;
+}
+.lang-pill {
+  cursor: pointer;
+}
+.option {
+  cursor: pointer;
+}
+.option.correct {
+  border-color: #22c55e !important;
+  background: #ecfdf5;
+}
+.option.wrong {
+  border-color: #ef4444 !important;
+  background: #fef2f2;
+}
+.kbd {
+  border: 1px solid #e2e8f0;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+  background: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85em;
+}
+.footer-muted {
+  color: var(--muted);
+}
