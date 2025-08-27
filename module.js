@@ -157,7 +157,8 @@ function renderContent() {
 }
 btnBack.addEventListener("click", () => {
   // Simple retour à la page des modules, ou back dans l'historique
-  window.location.href = "Quiz.html";
+  window.location.href = "https://djebou2015.github.io/mil-connect/quiz.html";
+
   // Ou, pour revenir à la page précédente dans l'historique : history.back();
 });
 
