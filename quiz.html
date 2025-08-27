@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MIL Connect - Quiz</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet" />
+        <style>
+    body {
+      background: #f0f9f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 2rem;
+      margin: 0;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quiz-container {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 15px 35px rgba(14, 165, 163, 0.15);
+      width: 100%;
+      max-width: 640px;
+      padding: 2rem;
+      position: relative;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    h1 {
+      color: #0ea5a3;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(14, 165, 163, 0.3);
+    }
+
+    .question {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+      min-height: 60px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .option {
+      background: #e0fbfc;
+      border: 2px solid #0ea5a3;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(14, 165, 163, 0.2);
+    }
+
+    .option:hover {
+      background-color: #22c55e;
+      border-color: #16a34a;
+      color: white;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.5);
+    }
+
+    .option.correct {
+      background-color: #22c55e;
+      border-color: #16a34a;
+      color: white;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.7);
+    }
+
+    .option.wrong {
+      background-color: #ef4444;
+      border-color: #b91c1c;
+      color: white;
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.7);
+    }
+
+    .feedback {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      color: #0ea5a3;
+      min-height: 2em;
+      transition: color 0.3s;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    .score {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0ea5a3;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    button.btn-next,
+    button#btnRestart,
+    button#btnBack {
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 8px 20px rgba(14, 165, 163, 0.4);
+    }
+
+    button.btn-next {
+      background-color: #0ea5a3;
+      color: white;
+      margin-right: 1rem;
+    }
+
+    button.btn-next:disabled {
+      background-color: #a7d8d7;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    button.btn-next:hover:not(:disabled) {
+      background-color: #16a34a;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.6);
+    }
+
+    button#btnRestart {
+      background: #fbbf24;
+      color: white;
+      margin-left: 1rem;
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.6);
+    }
+
+    button#btnRestart:hover {
+      background: #b45309;
+      box-shadow: 0 10px 25px rgba(180, 83, 9, 0.8);
+    }
+
+    button#btnBack {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.6);
+      margin-bottom: 1rem;
+    }
+
+    button#btnBack:hover {
+      background: #1e40af;
+      box-shadow: 0 10px 25px rgba(30, 64, 175, 0.8);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+    </head>
+
+    <body>
+        <button id="btnBack" aria-label="Revenir à la page des modules">← Retour
+            aux modules</button>
+
+        <div class="quiz-container" role="main" aria-labelledby="quizTitle">
+            <h1 id="quizTitle">Quiz : Esprit critique et éthique de l’IA</h1>
+            <div class="score" id="scoreDisplay">Question 1 / 5</div>
+            <div class="question" id="questionText">Chargement question...</div>
+            <div class="options" id="optionsContainer" role="list"></div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="d-flex justify-content-center">
+                <button class="btn-next" id="btnNext" disabled>Suivant</button>
+                <button id="btnRestart" style="display:none;">Reprendre le
+                    quiz</button>
+            </div>
+        </div>
+
+        <script>
+    const quizData = [
+  {
+    question: "Qu'est-ce qu'une fake news ?",
+    options: [
+      "Une info vérifiée",
+      "Une info fausse ou délibérément trompeuse",
+      "Un article scientifique",
+      "Un commentaire personnel"
+    ],
+    correct: 1,
+    feedbackCorrect: "✔ Exact, une fake news est une information fausse ou trompeuse.",
+    feedbackWrong: "✖ Non, une fake news est une information fausse. Essaie encore!"
+  },
+  {
+    question: "Quelle est une méthode efficace pour vérifier une information ?",
+    options: [
+      "Partager directement",
+      "Vérifier la source et recouper avec d'autres sources fiables",
+      "Faire confiance à tout ce qu'on voit",
+      "Ignorer entièrement tout ce qui semble bizarre"
+    ],
+    correct: 1,
+    feedbackCorrect: "✔ Bien vu ! Vérifier la source est essentiel.",
+    feedbackWrong: "✖ Mauvaise réponse, il faut toujours vérifier la source."
+  },
+  {
+    question: "Que signifie le terme 'bulle de filtres' sur Internet ?",
+    options: [
+      "Un virus informatique",
+      "Un filtre qui protège contre le spam",
+      "Un phénomène où un algorithme montre surtout ce qui confirme tes opinions",
+      "Un outil de montage vidéo"
+    ],
+    correct: 2,
+    feedbackCorrect: "✔ Exact, cela limite la diversité de l'information reçue.",
+    feedbackWrong: "✖ Non, la bulle de filtres correspond à un algorithme qui filtre l'info."
+  },
+  {
+    question: "Comment reconnaître un article satirique ?",
+    options: [
+      "S’il est publié par un site de blagues ou clairement humoristique",
+      "Si tout le monde en parle sur les réseaux sociaux",
+      "S’il a une photo à la une",
+      "S’il est très long"
+    ],
+    correct: 0,
+    feedbackCorrect: "✔ Exact, la satire parodie la réalité pour amuser ou faire réfléchir.",
+    feedbackWrong: "✖ Ce n’est pas la bonne réponse, regarde bien le contexte du site."
+  },
+  {
+    question: "Que faut-il faire quand on doute d’une information partagée ?",
+    options: [
+      "La partager pour avertir",
+      "La signaler, ne pas la partager et chercher à vérifier",
+      "Faire confiance car c’est probablement vrai",
+      "La modifier pour la rendre plus drôle"
+    ],
+    correct: 1,
+    feedbackCorrect: "✔ Très bien, il faut signaler et vérifier pour éviter la désinformation.",
+    feedbackWrong: "✖ Non, le mieux est de ne pas partager sans vérification."
+  }
+];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedback = document.getElementById('feedback');
+    const btnNext = document.getElementById('btnNext');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const btnRestart = document.getElementById('btnRestart');
+    const btnBack = document.getElementById('btnBack');
+
+    function loadQuestion() {
+      const current = quizData[currentIndex];
+      questionText.textContent = current.question;
+      optionsContainer.innerHTML = '';
+      feedback.textContent = '';
+      btnNext.disabled = true;
+      scoreDisplay.textContent = `Question ${currentIndex + 1} / ${quizData.length}`;
+      btnRestart.style.display = 'none';
+
+      current.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = opt;
+        btn.setAttribute('role', 'listitem');
+        btn.disabled = false;
+        btn.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      const current = quizData[currentIndex];
+      const buttons = optionsContainer.querySelectorAll('button.option');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedIndex === current.correct) {
+        buttons[selectedIndex].classList.add('correct');
+        feedback.textContent = current.feedbackCorrect;
+        score++;
+      } else {
+        buttons[selectedIndex].classList.add('wrong');
+        buttons[current.correct].classList.add('correct');
+        feedback.textContent = current.feedbackWrong;
+      }
+      btnNext.disabled = false;
+    }
+
+    btnNext.addEventListener('click', () => {
+      currentIndex++;
+      if (currentIndex >= quizData.length) {
+        showResults();
+      } else {
+        loadQuestion();
+      }
+    });
+
+    btnRestart.addEventListener('click', () => {
+      currentIndex = 0;
+      score = 0;
+      btnRestart.style.display = 'none';
+      btnNext.style.display = '';
+      loadQuestion();
+    });
+
+    btnBack.addEventListener('click', () => {
+      // Simple retour à la page des modules, ou back dans l'historique
+      window.location.href = "module.html";
+      // Ou, pour revenir à la page précédente dans l'historique : history.back();
+    });
+
+    function showResults() {
+      questionText.textContent = `Quiz terminé ! Votre score est ${score} sur ${quizData.length}.`;
+      optionsContainer.innerHTML = '';
+      feedback.textContent = '';
+      btnNext.style.display = 'none';
+      btnRestart.style.display = '';
+      scoreDisplay.textContent = 'Résultat final';
+    }
+
+    // Chargement initial
+    loadQuestion();
+  </script>
+    </body>
+
+</html>
